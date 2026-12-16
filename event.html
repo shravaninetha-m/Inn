@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDRA - What-If Crisis Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <div class="brand-badge">I</div>
+      <div class="brand-titles">
+        <h1>INDRA</h1>
+        <p>National Crisis, Risk & Response Assistant</p>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> National Overview</a></li>
+      <li><a href="/dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Sector Breakdown</a></li>
+      <li><a href="/event" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> What-If Simulator</a></li>
+      <li><a href="/chatbot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Policy & Guidance</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="/" class="btn btn-secondary">&larr; Back to National Overview</a>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <div class="page-intro">
+      <div>
+        <h2>What-If Crisis Progression Simulator</h2>
+        <p>Model how long a crisis can continue before domestic supplies run low, and test the power of government interventions.</p>
+      </div>
+    </div>
+
+    <!-- Event Header Card -->
+    <section class="card" style="margin-bottom: 2rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+        <div>
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+            <span id="ev-type-badge" class="badge badge-high">SEA ROUTE DISRUPTION</span>
+            <span id="ev-status-badge" class="badge badge-critical">ACTIVE THREAT</span>
+          </div>
+          <h2 id="ev-title" style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.3px;">Loading Event Details...</h2>
+          <p id="ev-desc" style="color: var(--text-secondary); margin-top: 0.5rem; max-width: 920px; font-size: 0.92rem; line-height: 1.55;"></p>
+        </div>
+
+        <div style="text-align: right; min-width: 140px; background: var(--bg-subtle); padding: 0.85rem 1.15rem; border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <div style="font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Base Severity</div>
+          <div id="ev-severity" style="font-size: 1.95rem; font-family: var(--font-mono); font-weight: 800; color: var(--accent-rose);">-- / 10</div>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 2rem; margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--border-light); font-size: 0.84rem; color: var(--text-muted);">
+        <div>Location: <strong style="color: var(--text-primary);" id="ev-location">--</strong></div>
+        <div>Region: <strong style="color: var(--text-primary);" id="ev-region">--</strong></div>
+        <div>Estimated Duration: <strong style="color: var(--text-primary);" id="ev-duration">--</strong></div>
+        <div>Intelligence Source: <strong style="color: var(--indigo-800);" id="ev-sources">--</strong></div>
+      </div>
+    </section>
+
+    <!-- Simulation Controls & Results Grid -->
+    <section class="grid-2">
+      <!-- Simulation Scenario Builder -->
+      <div class="card">
+        <div class="card-title">
+          <span>Simulation Controls</span>
+          <span class="subtitle">Set duration & response levers</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 1.35rem; line-height: 1.5;">
+          Select how long you expect the crisis to persist to see when commercial buffers deplete and emergency actions become mandatory.
+        </p>
+
+        <form id="scenarioForm" onsubmit="runSimulation(event)">
+          <div class="form-group">
+            <label>Expected Disruption Horizon</label>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.4rem;">
+              <button type="button" class="btn btn-secondary active" id="btn-h7" onclick="setHorizon(7)">7 Days (Early Shock)</button>
+              <button type="button" class="btn btn-secondary" id="btn-h14" onclick="setHorizon(14)">14 Days (Medium)</button>
+              <button type="button" class="btn btn-secondary" id="btn-h30" onclick="setHorizon(30)">30 Days (Extended)</button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1.5rem;">
+            <label>Government Intervention Strategy</label>
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem; padding: 1.1rem; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+              <input type="checkbox" id="chk-spr" style="width: 18px; height: 18px; margin-top: 2px; accent-color: var(--indigo-700);">
+              <div>
+                <strong style="color: var(--text-primary); font-size: 0.9rem;">Authorize Emergency Reserve Release (SPR Caverns)</strong>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; line-height: 1.45;">
+                  Unlocks 15% of underground crude oil storage from Visakhapatnam and Mangalore, reducing national threat level by ~12.5 points.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.6rem; padding: 0.7rem;" id="btn-sim-run">
+            Recalculate Projected National Risk
+          </button>
+        </form>
+      </div>
+
+      <!-- Simulation Output Projection -->
+      <div class="card" id="simulation-output-card">
+        <div class="card-title">
+          <span>Projected National Impact</span>
+          <span id="sim-status-badge" class="badge badge-high">PROJECTED OUTCOME</span>
+        </div>
+
+        <div style="display: flex; align-items: baseline; gap: 1.25rem; margin: 1.1rem 0; padding: 1.1rem 1.25rem; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-light);">
+          <div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Simulated Threat Level</div>
+            <div id="sim-risk-score" style="font-size: 2.8rem; font-family: var(--font-mono); font-weight: 800; color: var(--accent-gold); line-height: 1.05;">--</div>
+          </div>
+          <div style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5;" id="sim-phase-desc">
+            Select an operational duration and click Recalculate to view projections.
+          </div>
+        </div>
+
+        <div id="sim-sector-cascades" style="display: flex; flex-direction: column; gap: 0.95rem; margin-top: 1.1rem;"></div>
+
+        <div style="margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--border-light);">
+          <strong style="font-size: 0.88rem; color: var(--text-primary);">Recommended Crisis Actions:</strong>
+          <ul id="sim-policy-mitigations" style="margin-top: 0.5rem; padding-left: 1.25rem; font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6;"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    let activeEventId = 1;
+    let selectedHorizon = 14;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has("id")) {
+        activeEventId = parseInt(urlParams.get("id"));
+      }
+      await loadEventData(activeEventId);
+      await runSimulationDirect(selectedHorizon, false);
+    });
+
+    async function loadEventData(id) {
+      try {
+        const ev = await INDRA_API.getEventDetail(id);
+        document.getElementById("ev-title").textContent = ev.title;
+        document.getElementById("ev-desc").textContent = ev.description;
+        document.getElementById("ev-severity").textContent = `${ev.severity.toFixed(1)} / 10`;
+        document.getElementById("ev-type-badge").textContent = ev.event_type.replace(/_/g, " ").toUpperCase();
+        document.getElementById("ev-location").textContent = ev.location || "International Shipping Lanes";
+        document.getElementById("ev-region").textContent = ev.country_region || "Global";
+        document.getElementById("ev-duration").textContent = ev.expected_duration;
+        
+        const srcNames = ev.sources.map(s => s.source_name).join(", ");
+        document.getElementById("ev-sources").textContent = srcNames || "Official Trade Bulletin";
+      } catch (err) {
+        console.error("Error loading event:", err);
+      }
+    }
+
+    function setHorizon(days) {
+      selectedHorizon = days;
+      [7, 14, 30].forEach(d => {
+        const btn = document.getElementById(`btn-h${d}`);
+        if (btn) {
+          btn.className = (d === days) ? 'btn btn-secondary active' : 'btn btn-secondary';
+        }
+      });
+      runSimulationDirect(selectedHorizon, document.getElementById("chk-spr").checked);
+    }
+
+    async function runSimulation(e) {
+      e.preventDefault();
+      const sprActive = document.getElementById("chk-spr").checked;
+      await runSimulationDirect(selectedHorizon, sprActive);
+    }
+
+    async function runSimulationDirect(days, sprActive) {
+      const btn = document.getElementById("btn-sim-run");
+      if (btn) {
+        btn.textContent = "Calculating Ripple Effects...";
+        btn.disabled = true;
+      }
+
+      try {
+        const res = await INDRA_API.simulateScenario({
+          event_id: activeEventId,
+          duration_days: days,
+          severity_multiplier: 1.0,
+          strategic_reserve_action: sprActive
+        });
+
+        const riskEl = document.getElementById("sim-risk-score");
+        riskEl.textContent = `${Math.round(res.simulated_national_risk)} / 100`;
+        riskEl.style.color = res.simulated_national_risk >= 80 ? 'var(--accent-rose)' : 'var(--accent-gold)';
+
+        document.getElementById("sim-phase-desc").textContent = res.status_assessment;
+
+        const cascadesContainer = document.getElementById("sim-sector-cascades");
+        cascadesContainer.innerHTML = res.sector_projections.map(p => `
+          <div style="padding: 1rem 1.15rem; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-subtle);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+              <strong style="color: var(--text-primary); font-size: 0.92rem;">${p.sector} Impact</strong>
+              <span style="font-family: var(--font-mono); font-weight: 700; color: ${p.projected_risk >= 80 ? 'var(--accent-rose)' : 'var(--accent-gold)'}; font-size: 0.86rem;">
+                ${Math.round(p.projected_risk)} / 100 (${p.risk_delta > 0 ? '+' : ''}${p.risk_delta.toFixed(1)})
+              </span>
+            </div>
+            <ul style="padding-left: 1.2rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5;">
+              ${p.critical_consequences.map(c => `<li>${c}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("");
+
+        const mitigationsEl = document.getElementById("sim-policy-mitigations");
+        mitigationsEl.innerHTML = res.policy_mitigations.map(m => `<li>${m}</li>`).join("");
+
+      } catch (err) {
+        console.error("Simulation error:", err);
+      } finally {
+        if (btn) {
+          btn.textContent = "Recalculate Projected National Risk";
+          btn.disabled = false;
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDRA - Sector Breakdown & Alternative Logistics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <div class="brand-badge">I</div>
+      <div class="brand-titles">
+        <h1>INDRA</h1>
+        <p>National Crisis, Risk & Response Assistant</p>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> National Overview</a></li>
+      <li><a href="/dashboard" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Sector Breakdown</a></li>
+      <li><a href="/event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> What-If Simulator</a></li>
+      <li><a href="/chatbot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Policy & Guidance</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="/event" class="btn btn-primary">Test What-If Scenarios</a>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <div class="page-intro">
+      <div>
+        <h2>Sector-Wise Intelligence & Contingency Alternatives</h2>
+        <p>Deep-dive into India's import exposure, emergency reserves, backup suppliers, and alternative trade corridors.</p>
+      </div>
+    </div>
+
+    <!-- Sector Selection Tabs -->
+    <div style="display: flex; gap: 0.65rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border-light); padding-bottom: 1.1rem;">
+      <button class="btn btn-secondary active" id="tab-energy" onclick="switchSector('Energy')">⚡ Energy & Fuel Supplies</button>
+      <button class="btn btn-secondary" id="tab-agri" onclick="switchSector('Agriculture')">🌾 Farming & Food Security</button>
+      <button class="btn btn-secondary" id="tab-health" onclick="switchSector('Healthcare')">💊 Essential Medicines & APIs</button>
+    </div>
+
+    <!-- Energy Sector View -->
+    <div id="sector-content-Energy">
+      <section class="metrics-banner">
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Oil Import Reliance</span>
+            <span class="badge badge-critical">HIGH EXPOSURE</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">86.5%</span></div>
+          <div class="metric-sub">55% of all crude imports transit via Persian Gulf sea routes.</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Emergency Reserves</span>
+            <span class="badge badge-low">READY FOR USE</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">5.33 MMT</span></div>
+          <div class="metric-sub">Underground storage caverns (Visakhapatnam, Mangalore, Padur).</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Commercial Buffer</span>
+            <span class="badge badge-high">65 DAYS</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">64.5</span><span style="font-size: 1rem; color: var(--text-muted); font-weight: 600;">Days</span></div>
+          <div class="metric-sub">Refinery tanks and coastal storage depots available immediately.</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Shipping Cost Spike</span>
+            <span class="badge badge-high">+24.5%</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">+24.5%</span></div>
+          <div class="metric-sub">War risk insurance hike in Western Indian Ocean tanker corridors.</div>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <!-- Alternative Suppliers Ranking -->
+        <div class="card">
+          <div class="card-title">
+            <span>Top Backup Oil Suppliers (If Middle East Route Is Blocked)</span>
+            <span class="subtitle">Ranked by transit time & crude compatibility</span>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Supplier / Terminal</th>
+                <th>Country</th>
+                <th>Sea Transit</th>
+                <th>Quality Match</th>
+                <th>Freight Cost</th>
+              </tr>
+            </thead>
+            <tbody id="energy-suppliers-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Alternative Shipping Routes -->
+        <div class="card">
+          <div class="card-title">
+            <span>Safer Alternate Sea Corridors</span>
+            <span class="subtitle">Bypassing chokepoints & conflict zones</span>
+          </div>
+          <div id="energy-routes-list" style="display: flex; flex-direction: column; gap: 0.95rem;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Agriculture Sector View -->
+    <div id="sector-content-Agriculture" style="display: none;">
+      <section class="metrics-banner">
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Fertilizer Dependency</span>
+            <span class="badge badge-high">32.0%</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">32.0%</span></div>
+          <div class="metric-sub">High vulnerability in imported DAP & Potash for crops.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Buffer Stocks Mobilized</span>
+            <span class="badge badge-low">MOBILIZED</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">5.0 L MT</span></div>
+          <div class="metric-sub">3.5L Metric Tonnes Urea + 1.5L DAP reserved at railway hubs.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Food Inflation Risk</span>
+            <span class="badge badge-high">+2.2%</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">+2.2%</span></div>
+          <div class="metric-sub">Projected food transit inflation under sustained diesel increases.</div>
+        </div>
+      </section>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Alternative Fertilizer Sourcing Partners</span>
+          <span class="subtitle">Government-to-government contingency supply agreements</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Supplier Partner</th>
+              <th>Country</th>
+              <th>Product Type</th>
+              <th>Transit Days</th>
+              <th>Strategic Advantage</th>
+            </tr>
+          </thead>
+          <tbody id="agri-suppliers-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Healthcare Sector View -->
+    <div id="sector-content-Healthcare" style="display: none;">
+      <section class="metrics-banner">
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">API Import Exposure</span>
+            <span class="badge badge-critical">68.0%</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">68.0%</span></div>
+          <div class="metric-sub">Key raw active ingredients for antibiotics and life-saving formulations.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Medicine Safety Buffer</span>
+            <span class="badge badge-low">90-DAY STOCK</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">58 Drugs</span></div>
+          <div class="metric-sub">National List of Essential Medicines (NLEM) hospital safety buffers.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-top">
+            <span class="metric-label">Domestic Production</span>
+            <span class="badge badge-moderate">34 HUBS</span>
+          </div>
+          <div class="metric-value-wrap"><span class="metric-value">34 Sites</span></div>
+          <div class="metric-sub">Hyderabad Genome Valley & Baddi manufacturing clusters.</div>
+        </div>
+      </section>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Healthcare Emergency Measures & Safeguards</span>
+          <span class="subtitle">Official Ministry of Health preparedness protocols</span>
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; padding: 0.75rem 0;">
+          <p>• <strong>Fast-Track Air Cargo Corridors:</strong> Priority customs clearance at Delhi (DEL) and Hyderabad (HYD) airport cargo terminals for temperature-sensitive raw pharmaceutical ingredients.</p>
+          <p style="margin-top: 0.85rem;">• <strong>Hospital Buffer Stock Audits:</strong> Continuous inventory verification across state health corporations (TNMSC, HLL, RMSC) to prevent regional shortages.</p>
+          <p style="margin-top: 0.85rem;">• <strong>Domestic Factory Substitution:</strong> Accelerated testing batches for Indian bulk drug manufacturers to substitute foreign active drug ingredients.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSectorIntelligence();
+    });
+
+    function switchSector(sector) {
+      ['Energy', 'Agriculture', 'Healthcare'].forEach(s => {
+        const contentEl = document.getElementById(`sector-content-${s}`);
+        const tabEl = document.getElementById(`tab-${s.toLowerCase().slice(0, 4)}`) || document.getElementById(`tab-${s.toLowerCase()}`);
+        if (contentEl) contentEl.style.display = s === sector ? 'block' : 'none';
+        if (tabEl) {
+          if (s === sector) {
+            tabEl.className = 'btn btn-secondary active';
+          } else {
+            tabEl.className = 'btn btn-secondary';
+          }
+        }
+      });
+    }
+
+    async function loadSectorIntelligence() {
+      try {
+        const [oilSuppliers, fertilizerSuppliers, routes] = await Promise.all([
+          INDRA_API.getSuppliers("crude_oil"),
+          INDRA_API.getSuppliers("fertilizer"),
+          INDRA_API.getRoutes()
+        ]);
+
+        const oilBody = document.getElementById("energy-suppliers-body");
+        if (oilBody) {
+          oilBody.innerHTML = oilSuppliers.map(s => `
+            <tr>
+              <td style="font-family: var(--font-mono); font-weight: 700; color: var(--text-primary);">#${s.rank}</td>
+              <td style="font-weight: 700; color: var(--indigo-900);">${s.supplier_name}</td>
+              <td>${s.country}</td>
+              <td>${s.transit_days} Days</td>
+              <td><span class="badge badge-low">${s.quality_compatibility}% Match</span></td>
+              <td><span class="badge ${s.freight_cost_relative === 'LOW' ? 'badge-low' : (s.freight_cost_relative === 'MEDIUM' ? 'badge-moderate' : 'badge-high')}">${s.freight_cost_relative}</span></td>
+            </tr>
+          `).join("");
+        }
+
+        const routesContainer = document.getElementById("energy-routes-list");
+        if (routesContainer) {
+          routesContainer.innerHTML = routes.map(r => `
+            <div style="padding: 1.1rem; background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-md);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <strong style="color: var(--text-primary); font-size: 0.94rem;">${r.route_name}</strong>
+                <span class="badge ${r.security_risk_rating === 'SAFE' ? 'badge-low' : 'badge-high'}">${r.security_risk_rating}</span>
+              </div>
+              <div style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45;">${r.chokepoint_bypass}</div>
+              <div style="margin-top: 0.6rem; font-size: 0.78rem; color: var(--text-muted); display: flex; gap: 1.5rem;">
+                <span>Sea Transit: <strong style="color: var(--text-primary);">${r.transit_time_days} Days</strong></span>
+                <span>Cost Index: <strong style="color: var(--text-primary);">${r.cost_index}x</strong></span>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        const agriBody = document.getElementById("agri-suppliers-body");
+        if (agriBody) {
+          agriBody.innerHTML = fertilizerSuppliers.map(s => `
+            <tr>
+              <td style="font-family: var(--font-mono); font-weight: 700; color: var(--text-primary);">#${s.rank}</td>
+              <td style="font-weight: 700; color: var(--indigo-900);">${s.supplier_name}</td>
+              <td>${s.country}</td>
+              <td>${s.product}</td>
+              <td>${s.transit_days} Days</td>
+              <td style="font-size: 0.82rem; color: var(--text-secondary);">${s.recommendation_notes}</td>
+            </tr>
+          `).join("");
+        }
+      } catch (err) {
+        console.error("Error loading sector intelligence:", err);
+      }
+    }
+  </script>
+</body>
+</html>

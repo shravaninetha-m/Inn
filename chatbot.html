@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDRA - Policy & Guidance Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <div class="brand-badge">I</div>
+      <div class="brand-titles">
+        <h1>INDRA</h1>
+        <p>National Crisis, Risk & Response Assistant</p>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> National Overview</a></li>
+      <li><a href="/dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Sector Breakdown</a></li>
+      <li><a href="/event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> What-If Simulator</a></li>
+      <li><a href="/chatbot" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Policy & Guidance</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="/" class="btn btn-secondary">&larr; Back to National Overview</a>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <div class="page-intro">
+      <div>
+        <h2>Official Policy & Crisis Response Knowledge Base</h2>
+        <p>Directly search verified Indian government guidelines, emergency buffer stocking rules, and strategic contingency protocols.</p>
+      </div>
+      <div>
+        <span class="live-badge"><span class="live-dot"></span> 100% Grounded in Official Directives</span>
+      </div>
+    </div>
+
+    <section class="card" style="margin-bottom: 2rem;">
+      <div class="card-title">
+        <span>Ask a Crisis, Policy, or Supply Question</span>
+        <span class="subtitle">Anti-hallucination policy: Only verified government sources are cited</span>
+      </div>
+
+      <!-- Quick Question Buttons -->
+      <div style="margin-bottom: 1.5rem;">
+        <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 0.6rem; letter-spacing: 0.3px;">Suggested Inquiries:</label>
+        <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary" style="font-size: 0.82rem;" onclick="setQuery('Under what conditions can India release its Strategic Petroleum Reserves?')">
+            🛢️ Emergency Oil Reserve Release Rules
+          </button>
+          <button class="btn btn-secondary" style="font-size: 0.82rem;" onclick="setQuery('What contingency plans exist for DAP and urea fertilizer buffer stocks?')">
+            🌾 National Fertilizer Buffer Stocking
+          </button>
+          <button class="btn btn-secondary" style="font-size: 0.82rem;" onclick="setQuery('What protocols govern Active Pharmaceutical Ingredient shortages under NLEM?')">
+            💊 90-Day Medicine Buffer Safeguards
+          </button>
+          <button class="btn btn-secondary" style="font-size: 0.82rem;" onclick="setQuery('What alternative shipping routes exist to bypass the Strait of Hormuz?')">
+            🚢 Alternate Sea Corridors (Hormuz Bypass)
+          </button>
+        </div>
+      </div>
+
+      <!-- Query Form -->
+      <form id="ragForm" onsubmit="handleRAGSubmit(event)">
+        <div style="display: grid; grid-template-columns: 1fr 180px 180px; gap: 0.85rem; margin-bottom: 1rem;">
+          <input type="text" id="rag-input" class="form-control" placeholder="Type any question regarding fuel reserves, fertilizer imports, hospital supplies, or trade corridors..." required>
+          
+          <select id="rag-sector" class="form-control">
+            <option value="">All Sectors</option>
+            <option value="Energy">Energy & Fuel</option>
+            <option value="Agriculture">Farming & Food</option>
+            <option value="Healthcare">Medicine & Health</option>
+          </select>
+
+          <select id="rag-type" class="form-control">
+            <option value="">All Information</option>
+            <option value="response">Emergency Actions & Solutions</option>
+            <option value="impact">Vulnerabilities & Exposure</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-rag-submit" style="width: 100%; font-size: 0.92rem; padding: 0.7rem;">
+          Search Official Government Directives & Generate Grounded Answer
+        </button>
+      </form>
+    </section>
+
+    <!-- RAG Output Display -->
+    <section class="card" id="rag-result-card" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+        <strong style="color: var(--text-primary); font-size: 1.1rem; font-weight: 800;">Official Grounded Answer</strong>
+        <span id="rag-evidence-tier-badge" class="badge badge-policy">OFFICIAL POLICY DIRECTIVE</span>
+      </div>
+
+      <div id="rag-answer-text" style="font-size: 0.94rem; line-height: 1.75; color: var(--text-primary); white-space: pre-line; background: var(--bg-subtle); padding: 1.4rem 1.6rem; border-radius: var(--radius-md); border: 1px solid var(--border-light); border-left: 4px solid var(--indigo-700);">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Citations Section -->
+      <div style="margin-top: 2rem;">
+        <h4 style="font-size: 0.84rem; font-weight: 800; color: var(--indigo-900); text-transform: uppercase; margin-bottom: 1rem; letter-spacing: 0.5px;">
+          Retrieved Government Excerpts & Citations:
+        </h4>
+        <div id="rag-citations-container" style="display: flex; flex-direction: column; gap: 0.95rem;">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/api.js"></script>
+  <script>
+    function setQuery(text) {
+      document.getElementById("rag-input").value = text;
+      document.getElementById("ragForm").dispatchEvent(new Event("submit"));
+    }
+
+    async function handleRAGSubmit(e) {
+      e.preventDefault();
+      const q = document.getElementById("rag-input").value;
+      const sector = document.getElementById("rag-sector").value || null;
+      const ktype = document.getElementById("rag-type").value || null;
+      const btn = document.getElementById("btn-rag-submit");
+
+      btn.textContent = "Retrieving Verified Government Documents...";
+      btn.disabled = true;
+
+      try {
+        const res = await INDRA_API.queryRAG(q, sector, ktype);
+        renderRAGResult(res);
+      } catch (err) {
+        alert("Search failed: " + err.message);
+      } finally {
+        btn.textContent = "Search Official Government Directives & Generate Grounded Answer";
+        btn.disabled = false;
+      }
+    }
+
+    function renderRAGResult(res) {
+      const card = document.getElementById("rag-result-card");
+      card.style.display = "block";
+
+      const badge = document.getElementById("rag-evidence-tier-badge");
+      if (res.evidence_tier === 'DOCUMENTED') {
+        badge.textContent = "OFFICIAL GOVERNMENT POLICY";
+        badge.className = "badge badge-policy";
+      } else if (res.evidence_tier === 'DATA-DERIVED') {
+        badge.textContent = "EMPIRICAL TRADE & LOGISTICS DATA";
+        badge.className = "badge badge-market";
+      } else {
+        badge.textContent = "INSUFFICIENT EVIDENCE (NO FABRICATION)";
+        badge.className = "badge badge-secondary";
+      }
+
+      document.getElementById("rag-answer-text").textContent = res.answer;
+
+      const citationsEl = document.getElementById("rag-citations-container");
+      if (res.citations.length === 0) {
+        citationsEl.innerHTML = '<div style="color: var(--text-muted); font-size: 0.85rem;">No official government documents matched this specific search.</div>';
+        return;
+      }
+
+      citationsEl.innerHTML = res.citations.map((c, i) => `
+        <div style="padding: 1.15rem 1.35rem; background: #ffffff; border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+            <strong style="color: var(--indigo-900); font-size: 0.92rem;">📄 [Citation ${i+1}] ${c.document_title}</strong>
+            <span class="badge badge-low">Relevance: ${Math.round(c.score * 100)}%</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+            Authority: <strong style="color: var(--text-primary);">${c.source_name}</strong> | Sector: <strong>${c.sector}</strong>
+          </div>
+          <div style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55; font-style: italic; background: var(--bg-subtle); padding: 0.75rem 1rem; border-radius: var(--radius-sm);">
+            "${c.text_snippet}"
+          </div>
+        </div>
+      `).join("");
+
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>

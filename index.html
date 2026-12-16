@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDRA - National Crisis & Supply Impact Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <a href="/" class="nav-brand">
+      <div class="brand-badge">I</div>
+      <div class="brand-titles">
+        <h1>INDRA</h1>
+        <p>National Crisis, Risk & Response Assistant</p>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg> National Overview</a></li>
+      <li><a href="/dashboard"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg> Sector Breakdown</a></li>
+      <li><a href="/event"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> What-If Simulator</a></li>
+      <li><a href="/chatbot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg> Policy & Guidance</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn btn-primary" onclick="openInjectModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Simulate Event
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Page Intro Header -->
+    <div class="page-intro">
+      <div>
+        <h2>Executive Crisis & National Impact Summary</h2>
+        <p>Continuous monitoring of global geopolitical events, shipping disruptions, and their direct effects on India's critical resources.</p>
+      </div>
+      <div>
+        <span class="live-badge"><span class="live-dot"></span> Live Intelligence Feed Active</span>
+      </div>
+    </div>
+
+    <!-- 4 Key Executive Summary Cards -->
+    <section class="metrics-banner">
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <span class="metric-label">National Threat Level</span>
+          <span id="risk-badge" class="badge badge-critical">CRITICAL ALERT</span>
+        </div>
+        <div class="metric-value-wrap">
+          <span id="metric-national-risk" class="metric-value">--</span>
+          <span style="color: var(--text-muted); font-size: 1.1rem; font-family: var(--font-mono); font-weight: 600;">/ 100</span>
+        </div>
+        <div class="metric-sub" id="risk-sub-desc">Severe potential impact on energy imports and transportation costs.</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <span class="metric-label">Information Accuracy</span>
+          <span class="badge badge-low">HIGH ACCURACY</span>
+        </div>
+        <div class="metric-value-wrap">
+          <span id="metric-confidence" class="metric-value">--%</span>
+        </div>
+        <div class="metric-sub">Corroborated by official government and international trade sources.</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <span class="metric-label">Monitored Global Crises</span>
+          <span id="event-count-badge" class="badge badge-high">3 ACTIVE</span>
+        </div>
+        <div class="metric-value-wrap">
+          <span id="metric-event-count" class="metric-value">--</span>
+        </div>
+        <div class="metric-sub">Geopolitical tensions, sea route disruptions, and export restrictions.</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-card-top">
+          <span class="metric-label">Most Vulnerable Sector</span>
+          <span class="badge badge-high">IMMEDIATE ATTENTION</span>
+        </div>
+        <div class="metric-value-wrap">
+          <span class="metric-value" style="font-size: 1.65rem; color: var(--indigo-800);">Energy & Fuel</span>
+        </div>
+        <div class="metric-sub">High reliance on Persian Gulf shipping routes (55% of crude imports).</div>
+      </div>
+    </section>
+
+    <!-- Map & Active Events Grid -->
+    <section class="grid-2">
+      <!-- Geospatial Intelligence Map -->
+      <div class="card">
+        <div class="card-title">
+          <span>Strategic Port & Supply Route Map</span>
+          <span class="subtitle">Shows key coastal ports and sea corridors handling affected supplies</span>
+        </div>
+        <div id="map"></div>
+        <div style="display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted); padding-top: 0.75rem; border-top: 1px solid var(--border-light);">
+          <span><span style="color: #be123c; font-size: 1.1rem;">●</span> Critical Ports (Gujarat/Maharashtra)</span>
+          <span><span style="color: #b45309; font-size: 1.1rem;">●</span> High Alert States</span>
+          <span><span style="color: #4338ca; font-size: 1.1rem;">---</span> Primary Crude Oil Sea Route</span>
+        </div>
+      </div>
+
+      <!-- Active Events Feed -->
+      <div class="card" style="display: flex; flex-direction: column;">
+        <div class="card-title">
+          <span>Active Events Affecting India</span>
+          <span class="subtitle">Real-time intelligence feed</span>
+        </div>
+        <div id="events-container" style="overflow-y: auto; max-height: 450px; padding-right: 0.25rem;">
+          <div style="text-align: center; padding: 2.5rem; color: var(--text-muted);">Loading active events...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Risk Factors & Sector Impacts -->
+    <section class="grid-2">
+      <!-- Why is the Risk High? -->
+      <div class="card">
+        <div class="card-title">
+          <span>What Drives This Threat Score?</span>
+          <span class="subtitle">Transparent breakdown of risk components</span>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+          The threat score is calculated using 5 objective factors so decision-makers can see exactly why the alert level was raised.
+        </p>
+        <div id="risk-factor-bars">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+
+      <!-- Sector-by-Sector Impact -->
+      <div class="card">
+        <div class="card-title">
+          <span>Impact on Everyday Sectors</span>
+          <span class="subtitle">How this crisis ripples into India</span>
+        </div>
+        <div id="sector-cards">
+          <!-- Injected via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Response Actions -->
+    <section class="card" style="margin-bottom: 2.5rem;">
+      <div class="card-title">
+        <span>Recommended Government Action Plan</span>
+        <span class="subtitle">Evidence-backed solutions from official guidelines and trade alternatives</span>
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 14%;">Sector</th>
+              <th style="width: 44%;">Recommended Action & Practical Strategy</th>
+              <th style="width: 18%;">Evidence Type</th>
+              <th style="width: 18%;">Official Policy Source</th>
+              <th style="width: 6%; text-align: center;">Priority</th>
+            </tr>
+          </thead>
+          <tbody id="responses-table-body">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Inject Simulation Event Modal -->
+  <div id="injectModal" class="modal-overlay">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--border-light);">
+        <h3 style="font-weight: 800; font-size: 1.2rem; color: var(--text-primary); letter-spacing: -0.3px;">Simulate a New Global Event</h3>
+        <button onclick="closeInjectModal()" style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; line-height: 1;">&times;</button>
+      </div>
+
+      <form id="injectForm" onsubmit="handleInjectSubmit(event)">
+        <div class="form-group">
+          <label>Event Headline</label>
+          <input type="text" id="inj-title" class="form-control" required placeholder="e.g., Red Sea Tanker Restrictions Escalate">
+        </div>
+
+        <div class="form-group">
+          <label>What Happened? (Description)</label>
+          <textarea id="inj-desc" class="form-control" rows="3" required placeholder="Describe the disruption, affected sea routes, countries, or commodities..."></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label>Event Category</label>
+            <select id="inj-type" class="form-control">
+              <option value="maritime_disruption">Sea Route / Port Disruption</option>
+              <option value="armed_conflict">Armed Conflict / Strike</option>
+              <option value="export_restriction">Trade & Export Ban</option>
+              <option value="public_health_emergency">Health Emergency / Drug Shortage</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Crisis Severity (1 to 10)</label>
+            <input type="number" id="inj-sev" class="form-control" min="1" max="10" step="0.5" value="8.0" required>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.75rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeInjectModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-submit-inject">Analyze Impact on India</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/map.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
